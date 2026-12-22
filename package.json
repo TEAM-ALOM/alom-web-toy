@@ -1,0 +1,36 @@
+{
+  "name": "alom-web-toy",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k -n web,mock -c blue,magenta \"npm:dev:web\" \"npm:dev:mock\"",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "dev:web": "next dev",
+    "dev:mock": "tsx watch src/mocks/server.ts",
+    "mock": "tsx src/mocks/server.ts"
+  },
+  "dependencies": {
+    "@msw/serve": "0.11.0",
+    "msw": "3.0.13",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "concurrently": "^10.1.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=24 <25"
+  }
+}
