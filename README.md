@@ -66,6 +66,7 @@ API는 `fetch` 로 부르고, 가짜 API 서버는 **MSW**로 띄워요.
    ```
 
 5. 브라우저에서 http://localhost:3000 이 뜨면 준비 끝
+   - 터미널에 `Network: http://172.…` 주소도 나오는데, 그 주소 말고 **`localhost` 주소로 열어요.** 다른 주소로 열면 코드를 고쳐도 화면이 바로 안 바뀌어요
 
 ## 폴더 구조
 
@@ -149,12 +150,21 @@ Next.js에서는 `app/` 안의 폴더 이름이 곧 주소예요.
 **배우는 것**: `async`/`await`, API 응답 모양, 서버 컴포넌트에서 데이터 불러오기
 **완료**: 내 페이지에 동아리 이름과 출시일이 API에서 받아 온 값으로 뜸
 
+<details>
+<summary>완성 화면 예시 (1-1 + 1-2)</summary>
+
+![소개 페이지와 동아리 정보](docs/images/1-member-page.png)
+
+</details>
+
 ## 과제 2. 미니 지원 관리 (한 명에 하나)
 
 본 프로젝트에서 만들 화면을 작게 미리 만들어 봐요.
 채널에 "2-A 할게요"처럼 남기고 시작해요. 먼저 말한 사람이 맡아요.
 
 **과제마다 고치는 파일이 정해져 있어요.** 다른 과제 파일은 건드리지 않으면 서로 기다리지 않고 동시에 할 수 있어요. 이어 붙이는 코드(`applicants/page.tsx` 등)는 시작 코드에 이미 있어요.
+
+과제마다 **완성 화면 예시**를 열어 보면 다 만들었을 때 모습을 볼 수 있어요. 모양은 예시라서 똑같이 만들 필요는 없어요. 글자와 동작이 맞으면 돼요.
 
 | 과제 | 주소 | 할 것 | 고치는 파일 | 배우는 것 | 난이도 |
 | --- | --- | --- | --- | --- | --- |
@@ -164,11 +174,34 @@ Next.js에서는 `app/` 안의 폴더 이름이 곧 주소예요.
 | **2-D** 목록 검색·필터 | `/applicants` | 이름으로 검색, 파트별로 보기 | `_components/ApplicantFilter.tsx`, `_utils/filterApplicants.ts` | `useState`, 입력값으로 목록 거르기 | 🌿 |
 | **2-E** 목록을 API로 받기 | `/applicants` | 아래 "2-E 자세히" 참고 | `_hooks/useApplicants.ts`, `_components/ApplicantListStatus.tsx`, `mocks/handlers/applicant-list.ts` | `useEffect` 에서 `fetch`, 로딩·에러 화면 | 🌳 |
 
+<details>
+<summary>2-A 완성 화면 예시</summary>
+
+![지원자 목록 표](docs/images/2-a-table.png)
+
+</details>
+
+<details>
+<summary>2-D 완성 화면 예시 ("웹"을 누른 모습)</summary>
+
+![파트로 거른 목록](docs/images/2-d-filter.png)
+
+</details>
+
 ### 2-B 자세히: 지원자 상세
 
 - `mocks/handlers/applicant-detail.ts` 에 `GET /api/applicants/:id` 핸들러를 만들어요. 없는 id면 404를 돌려줘요
 - 상세 화면에서 `apiFetch` 로 한 명을 받아 모든 정보를 보여 줘요
 - 404가 오면 "지원자를 찾을 수 없어요" 화면을 보여 줘요 (Next.js의 `notFound()`). `apiFetch` 는 실패하면 `ApiError` 를 던지고, `error.status` 로 404인지 알 수 있어요
+
+<details>
+<summary>2-B 완성 화면 예시</summary>
+
+| 있는 지원자 (`/applicants/3`) | 없는 지원자 (`/applicants/999`) |
+| --- | --- |
+| ![지원자 상세](docs/images/2-b-detail.png) | ![지원자를 찾을 수 없어요](docs/images/2-b-not-found.png) |
+
+</details>
 
 ### 2-C 자세히: 지원서 작성
 
@@ -182,6 +215,19 @@ Next.js에서는 `app/` 안의 폴더 이름이 곧 주소예요.
   - 실패하면 입력한 내용은 그대로 두고 "제출하지 못했어요. 다시 시도해 주세요" 를 보여 줘요
 
 왜 하나요? 실제 지원서에서 버튼을 두 번 누르면 같은 지원서가 두 번 들어갈 수 있어요. 실패했을 때 입력이 날아가면 지원자가 처음부터 다시 써야 해요.
+<details>
+<summary>2-C 완성 화면 예시</summary>
+
+| 칸을 비우거나 형식이 틀렸을 때 | 제출 중 |
+| --- | --- |
+| ![입력 에러와 비활성화된 버튼](docs/images/2-c-errors.png) | ![제출 중 버튼](docs/images/2-c-submitting.png) |
+
+| 제출 완료 | 제출 실패 (이름이 `에러`) |
+| --- | --- |
+| ![제출 완료](docs/images/2-c-done.png) | ![입력을 남긴 채 실패 안내](docs/images/2-c-failed.png) |
+
+</details>
+
 참고로 화면에서 버튼을 막는 건 **연속 클릭을 막는 것**까지예요. 네트워크가 끊겼다 이어지는 경우처럼 화면이 못 막는 중복은 본 프로젝트에서 서버가 한 번 더 막아요.
 
 ### 2-E 자세히: 목록을 API로 받기
@@ -196,10 +242,26 @@ Next.js에서는 `app/` 안의 폴더 이름이 곧 주소예요.
 
 왜 하나요? 실제 서버는 느리거나 실패할 때가 있어요. 기다리는 동안과 실패했을 때 아무것도 안 보이면 화면이 멈춘 것처럼 보여요.
 
+<details>
+<summary>2-E 완성 화면 예시</summary>
+
+| 불러오는 중 | 에러 (`?fail=1`) | 빈 목록 (`?empty=1`) |
+| --- | --- | --- |
+| ![회색 상자](docs/images/2-e-loading.png) | ![다시 시도 버튼](docs/images/2-e-error.png) | ![아직 지원자가 없어요](docs/images/2-e-empty.png) |
+
+</details>
+
 ## 과제 3. 더 해 보고 싶다면 (선택)
 
 - 상세 페이지에 합격 / 불합격 버튼 달기. `mocks/handlers/` 에 `PATCH /api/applicants/:id` 핸들러 파일을 새로 만들고, 누르면 1초 동안 "바꾸는 중..."이고 그동안 다시 누를 수 없게 (새로고침하면 원래대로 돌아와도 괜찮아요)
 - 다른 사람 PR 하나 더 리뷰하기
+
+<details>
+<summary>합격 / 불합격 버튼 완성 화면 예시 (바꾸는 중)</summary>
+
+![바꾸는 중](docs/images/3-status-pending.png)
+
+</details>
 
 ## 코드 올리는 법
 
