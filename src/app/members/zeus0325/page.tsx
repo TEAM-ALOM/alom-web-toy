@@ -2,7 +2,7 @@
 import { apiFetch } from "@/lib/api";
 import type { Club } from "@/data/club";
 
-export default async function zeus0325Page() {
+export default async function Zeus0325Page() {
   const club = await apiFetch<Club>("/api/club")
   return (
     <article className="max-w-md rounded-2xl border border-neutral-200 p-6 shadow-sm">
