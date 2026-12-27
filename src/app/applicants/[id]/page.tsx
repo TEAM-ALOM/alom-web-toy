@@ -1,15 +1,55 @@
-// 과제 2-B 가 고치는 파일이에요.
-
+import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PageTitle } from "@/components/PageTitle";
+import type { Applicant } from "@/data/applicants";
+import { ApiError, apiFetch } from "@/lib/api";
+import { StatusBadge } from "../_components/StatusBadge";
+
+async function getApplicant(id: string) {
+  try {
+    return await apiFetch<Applicant>(`/api/applicants/${id}`);
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      notFound();
+    }
+    throw error;
+  }
+}
 
 export default async function ApplicantDetailPage({ params }: PageProps<"/applicants/[id]">) {
   const { id } = await params;
+  const applicant = await getApplicant(id);
 
-  // TODO(2-B): apiFetch(`/api/applicants/${id}`) 로 지원자 한 명을 받아 모든 정보를 보여 줘요.
-  //            404 에러(ApiError 의 status 가 404)면 notFound() 를 불러요.
   return (
     <div>
-      <PageTitle title={`지원자 #${id}`} description="과제 2-B에서 이 화면을 만들어요." />
+      <Link href="/applicants" className="text-sm text-neutral-500 hover:text-neutral-900">
+        ← 목록으로
+      </Link>
+
+      <div className="mt-6">
+        <PageTitle title={applicant.name} description={`${applicant.part} 파트 지원자`} />
+      </div>
+
+      <dl className="grid gap-6 rounded-xl border border-neutral-200 p-6 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="text-neutral-500">상태</dt>
+          <dd className="mt-1">
+            <StatusBadge status={applicant.status} />
+          </dd>
+        </div>
+        <div>
+          <dt className="text-neutral-500">지원일</dt>
+          <dd className="mt-1">{applicant.appliedAt}</dd>
+        </div>
+        <div>
+          <dt className="text-neutral-500">전화번호</dt>
+          <dd className="mt-1">{applicant.phone}</dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="text-neutral-500">지원 동기</dt>
+          <dd className="mt-1">{applicant.motivation}</dd>
+        </div>
+      </dl>
     </div>
   );
 }
