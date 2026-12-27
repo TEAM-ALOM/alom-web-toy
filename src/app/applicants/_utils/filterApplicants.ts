@@ -13,9 +13,13 @@ export const INITIAL_FILTER: ApplicantFilterValue = { keyword: "", part: "전체
 
 export function filterApplicants(
   applicants: Applicant[],
-  _filter: ApplicantFilterValue,
+  filter: ApplicantFilterValue,
 ): Applicant[] {
-  // TODO(2-D): 이름에 keyword 가 들어 있고, part 가 맞는 지원자만 남겨요.
-  //            _filter 를 filter 로 바꿔서 써요.
-  return applicants;
+  const keyword = filter.keyword.trim();
+
+  return applicants.filter((applicant) => {
+    const matchesKeyword = applicant.name.includes(keyword);
+    const matchesPart = filter.part === "전체" || applicant.part === filter.part;
+    return matchesKeyword && matchesPart;
+  });
 }
