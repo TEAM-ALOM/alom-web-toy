@@ -1,9 +1,16 @@
 // 과제 2-C 가 고치는 파일이에요.
 
-import type { RequestHandler } from "msw";
+import { delay, http, HttpResponse } from "msw";
 
-export const applicationHandlers: RequestHandler[] = [
-  // TODO(2-C): POST /api/applications 핸들러를 만들어요.
-  //            1초 늦게 응답하고, 보낸 이름이 "에러" 면 500 에러를 돌려줘요.
-  //            힌트: 보낸 내용은 await request.json() 으로 꺼내요.
+export const applicationHandlers = [
+  http.post<never, { name: string }>("/api/applications", async ({ request }) => {
+    const application = await request.json();
+    await delay(1000); // 1초 늦게 응답
+
+    if (application.name === "에러") {
+      return HttpResponse.json({ message: "제출하지 못했어요" }, { status: 500 });
+    }
+
+    return HttpResponse.json({ message: "제출 완료" }, { status: 201 });
+  }),
 ];
