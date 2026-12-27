@@ -1,6 +1,5 @@
-// 과제 1-1 예시예요. 이 파일을 src/app/members/<내 GitHub 아이디>/page.tsx 로 복사해서 시작해요.
 
-export default function YoonhyoyeonPage() {
+export default function HongyounggiPage() {
   return (
     <article className="max-w-md rounded-2xl border border-neutral-200 p-6 shadow-sm">
       <p className="text-sm font-medium text-blue-600">웹 · 주니어</p>
