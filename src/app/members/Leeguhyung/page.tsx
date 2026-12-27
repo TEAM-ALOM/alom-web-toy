@@ -1,4 +1,9 @@
-export default function LeeguhyungPage() {
+import type { Club } from "@/data/club";
+import { apiFetch } from "@/lib/api";
+
+export default async function LeeguhyungPage() {
+  const club = await apiFetch<Club>("/api/club");
+
   return (
     <article className="max-w-md rounded-2xl border border-neutral-200 p-6 shadow-sm">
       <p className="text-sm font-medium text-blue-600">웹</p>
@@ -18,6 +23,12 @@ export default function LeeguhyungPage() {
           <dd className="mt-1">LP 듣기</dd>
         </div>
       </dl>
+
+      <section className="mt-6 rounded-xl bg-blue-50 p-4 text-sm">
+        <h2 className="font-bold">동아리 정보</h2>
+        <p className="mt-2">동아리 이름: {club.name}</p>
+        <p className="mt-1">1차 출시일: {club.releaseDate}</p>
+      </section>
     </article>
   );
 }
